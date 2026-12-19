@@ -12,10 +12,14 @@ git clone https://github.com/siddhartha0132/TCS-TechDay.git && cd TCS-TechDay
 uv venv --python 3.12 .venv                                    # or: python3.12 -m venv .venv
 uv pip install --python .venv/bin/python -r requirements.txt   # exact, tested versions
 cp .env.example .env                                           # every key is optional (see Configuration)
+(cd web && npm install && npm run build)                        # React UI (Node 20.19+); skip it to use the original pages
 .venv/bin/uvicorn backend.main:app --port 8000
 # http://localhost:8000      overview: problem, relevance, market gap, FAQ
 # http://localhost:8000/chat the chatbot (Chat tab) and the eligibility form (Quick form tab)
 ```
+
+Working on the UI? Keep the API running on port 8000 and start `npm run dev` in `web/`: http://localhost:5173 reloads as
+you edit. The API serves `web/dist` when it exists (restart it after the first build), otherwise the original pages in `frontend/`.
 
 Docker (single replica — read [docs/SCALING.md](docs/SCALING.md) before scaling out):
 
@@ -56,7 +60,12 @@ backend/
   audit.py       Decision audit log (no chat text or identifiers)
   i18n.py        Language detection and rule-mode reply templates
   documents.py   Document checklists
-frontend/        landing.html (overview), chat.html + app.js (chat, quick form, dashboard)
+web/             React + Vite + Tailwind CSS interface (what visitors see)
+  src/pages/       Landing (scroll story, jury brief, FAQ) and Chat
+  src/components/  ChatPanel, QuickForm, Dashboard, Story, shared UI
+  src/three/       3D scenes (React Three Fiber): the journey, loan miniatures, verdict coin; all modelled in code
+  src/lib/         API client, chat and voice hooks, translations, formatting
+frontend/        Original no-build UI (fallback), sample statements, ui_strings.js (translations used by both)
 data/            rules.json (policy), lenders.json (lender panel), test_cases.json, generate_synthetic.py
 eval/run_eval.py Labelled evaluation (accuracy + latency) -> eval/REPORT.md
 tests/           Attack / regression suite (pytest entry point: tests/test_suite.py)
@@ -140,9 +149,12 @@ per `mobile_last4`, flagged `"simulated": true`, and never touch real data.
 
 ## Front end
 
-- `/` — immersive landing page: a Three.js (r160, MIT, served locally from `frontend/vendor/`) "ice vault" scene driven
-  by scroll through five chapters (trust → profile → engine → live explanation from `/api/evaluate` → EMI planner).
-  Respects `prefers-reduced-motion`, falls back to a static illustration without WebGL, pauses when off-screen.
+React 19 + Vite + Tailwind CSS v4 in `web/`, with React Three Fiber for 3D. Models, textures and fonts ship with the build,
+so nothing loads from another site.
+
+- `/` — landing page. As you scroll, a gold rupee coin rolls through six arches, one per eligibility rule. Each arch shows the
+  result of a live `/api/evaluate` call; the coin shrinks when a rule caps the amount; the EMI planner restacks the coins at the
+  end. Respects `prefers-reduced-motion`, falls back to a static illustration without WebGL, pauses when off-screen.
   `/?ch=1..5` deep-links to a chapter.
 - `/chat` — the assistant (chat + quick form), bank-statement upload (📎), lender comparison, voice.
 - Bank statements: `POST /api/statement/analyze?consent=true` (PDF/CSV, ≤ 5 MB) — analysed in memory, aggregates only.

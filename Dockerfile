@@ -1,3 +1,13 @@
+# 1. Build the React UI
+FROM node:22-slim AS web
+WORKDIR /app/web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY web ./
+COPY frontend/ui_strings.js /app/frontend/ui_strings.js
+RUN npm run build
+
+# 2. The API, which also serves the built UI
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
@@ -8,7 +18,8 @@ RUN pip install -r requirements.txt && useradd --create-home --uid 10001 app
 
 COPY backend ./backend
 COPY frontend ./frontend
-COPY data/rules.json ./data/rules.json
+COPY --from=web /app/web/dist ./web/dist
+COPY data/rules.json data/lenders.json ./data/
 
 USER app
 EXPOSE 8000

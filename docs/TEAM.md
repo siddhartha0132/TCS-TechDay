@@ -8,7 +8,7 @@ modules were built in parallel against one contract; `tests/test_suite.py` ran o
 | 1 | Rules engine & data | `backend/rules.py`, `data/rules.json`, `backend/lenders.py`, `data/lenders.json`, `backend/simulated.py`, `data/generate_synthetic.py` | Rule checks panel, Compare banks | Eligibility logic, FOIR / LTV, accuracy, simulated APIs |
 | 2 | GenAI agent | `backend/agent.py`, `backend/extractor.py`, `backend/numbers.py` | A full chat conversation, confirm step | LLM, tool calling, model fallback, < 15 s budget |
 | 3 | Voice & languages | `backend/voice.py`, `backend/i18n.py`, `frontend/ui_strings.js`, `data/make_ui_translations.py` | Speak in Marathi; the UI switches language | Speech AI, translation, 12 languages |
-| 4 | Frontend & UX | `frontend/landing.*`, `frontend/scene3d.js`, `frontend/chat.html`, `frontend/app.js`, `frontend/styles.css` | Landing page + jury brief, quick form, what-if sliders | UX for every user, accessibility |
+| 4 | Frontend & UX | `web/src/` (React + Tailwind CSS + 3D); original pages in `frontend/` | Landing page + jury brief, quick form, what-if sliders | UX for every user, accessibility |
 | 5 | Privacy, security & testing | `backend/statement.py`, `backend/privacy.py`, `backend/security.py`, `backend/audit.py`, `tests/`, `eval/`, `Dockerfile`, `docs/` | Bank-statement check, PII masking, test results | Privacy (DPDP), security, scaling, deployment |
 
 ## Presentation order (about 7 minutes)

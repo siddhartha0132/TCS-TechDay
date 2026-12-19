@@ -204,10 +204,36 @@ def samples():
     ]
 
 
-# --- static UI
-if FRONTEND.exists():
-    app.mount("/static", StaticFiles(directory=str(FRONTEND)), name="static")
+# --- static UI: the React build (web/dist) when present, otherwise the original no-build pages in frontend/
+WEB_DIST = ROOT / "web" / "dist"
 
+
+class HashedAssets(StaticFiles):
+    """Vite puts a content hash in every file name, so browsers may keep these files forever."""
+
+    async def get_response(self, path, scope):
+        resp = await super().get_response(path, scope)
+        if resp.status_code == 200:
+            resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        return resp
+
+
+if FRONTEND.exists():
+    app.mount("/static", StaticFiles(directory=str(FRONTEND)), name="static")  # sample statements, original UI
+
+if (WEB_DIST / "index.html").exists():
+    app.mount("/assets", HashedAssets(directory=str(WEB_DIST / "assets")), name="assets")
+
+    @app.get("/coin.svg")
+    def coin():
+        return FileResponse(str(WEB_DIST / "coin.svg"))
+
+    @app.get("/")
+    @app.get("/chat")
+    def web_app():
+        return FileResponse(str(WEB_DIST / "index.html"))
+
+elif FRONTEND.exists():
     @app.get("/")
     def landing():
         return FileResponse(str(FRONTEND / "landing.html"))

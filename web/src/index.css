@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* Peacock, marigold and rani pink: colours from Indian banknotes and festival cloth, not from a UI kit. */
+@theme {
+  --color-peacock-950: #03262c;
+  --color-peacock-900: #063b43;
+  --color-peacock-800: #07505a;
+  --color-peacock-700: #0a6470;
+  --color-peacock-500: #12909c;
+  --color-peacock-300: #7cc9cf;
+  --color-peacock-100: #d8eff0;
+  --color-peacock-50: #eef8f8;
+  --color-marigold-600: #d97e00;
+  --color-marigold-500: #ffb020;
+  --color-marigold-300: #ffd37d;
+  --color-marigold-100: #fff0d0;
+  --color-rani-700: #98104c;
+  --color-rani-600: #b81259;
+  --color-rani-500: #dc2670;
+  --color-rani-100: #fde4ee;
+  --color-leaf-700: #0a6b3d;
+  --color-leaf-500: #16a362;
+  --color-leaf-100: #dcf5e7;
+  --color-ink: #06272c;
+
+  /* Anek is one type family drawn for every Indian script, so all 12 languages share the same voice. */
+  --font-sans: "Anek Latin Variable", "Anek Devanagari Variable", "Anek Bangla Variable", "Anek Tamil Variable",
+    "Anek Telugu Variable", "Anek Gujarati Variable", "Anek Kannada Variable", "Anek Malayalam Variable",
+    "Anek Gurmukhi Variable", "Anek Odia Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-padding-top: 71px; scroll-behavior: smooth; }
+  body { @apply bg-peacock-800 text-ink antialiased; font-size: 17px; line-height: 1.5; overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, select, summary, input[type="checkbox"], input[type="range"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-marigold-500); outline-offset: 2px; }
+  ::selection { background: var(--color-marigold-500); color: var(--color-ink); }
+  code { @apply rounded bg-peacock-100 px-1.5 py-0.5 text-[0.86em] text-peacock-900; font-family: ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+}
+
+@utility display {
+  font-stretch: 112%;
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+}
+@utility wide { font-stretch: 112%; }
+@utility tnum { font-variant-numeric: tabular-nums; }
+@utility thin-scroll { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-peacock-500) 45%, transparent) transparent; }
+
+@layer components {
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition duration-200 active:scale-[0.97]; }
+  .btn-gold { @apply bg-marigold-500 text-ink hover:bg-marigold-300; }
+  .btn-line { @apply border-2 border-white/45 text-white hover:border-white hover:bg-white/10; }
+  .btn-dark { @apply bg-peacock-800 text-white hover:bg-peacock-900; }
+  .field { @apply min-h-12 w-full rounded-xl border-2 border-peacock-100 bg-white px-3.5 text-[16px] text-ink transition outline-none placeholder:text-peacock-700/45 hover:border-peacock-300 focus:border-peacock-500; }
+  .card { @apply rounded-3xl bg-white p-5 text-ink sm:p-6; }
+
+  .range { @apply h-11 w-full appearance-none bg-transparent; --fill: 50%; }
+  .range::-webkit-slider-runnable-track { height: 10px; border-radius: 99px; background: linear-gradient(to right, var(--color-marigold-500) var(--fill), var(--color-peacock-100) var(--fill)); }
+  .range::-moz-range-track { height: 10px; border-radius: 99px; background: var(--color-peacock-100); }
+  .range::-moz-range-progress { height: 10px; border-radius: 99px; background: var(--color-marigold-500); }
+  .range::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; margin-top: -10px; border-radius: 99px; border: 5px solid #fff; background: var(--color-peacock-800); box-shadow: 0 2px 8px rgb(3 38 44 / 0.35); transition: scale 0.15s; }
+  .range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 99px; border: 5px solid #fff; background: var(--color-peacock-800); box-shadow: 0 2px 8px rgb(3 38 44 / 0.35); }
+  .range:active::-webkit-slider-thumb { scale: 1.15; }
+
+  details > summary { list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] > summary .chev { rotate: 45deg; }
+  .chev { transition: rotate 0.25s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

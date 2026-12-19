@@ -130,9 +130,12 @@ monthly salary credit; EMIs = NACH / ECS / loan debits. Only totals are returned
 Sarvam speech-to-text, text-to-speech and translation (browser speech as fallback). Language is detected from the
 script; Marathi vs Hindi from common Marathi words. The UI itself switches language (`frontend/ui_strings.js`).
 
-## 9. Front end — `frontend/`
-`chat.html` + `app.js`: chat, quick form, live result card, what-if sliders, lender comparison, statement upload,
-voice. `landing.html` + `scene3d.js`: the overview page and jury brief (Three.js, served locally).
+## 9. Front end — `web/` (React + Vite + Tailwind CSS)
+`src/pages/Chat.jsx` puts together the chat (`ChatPanel`), quick form (`QuickForm`) and live results (`Dashboard`: verdict,
+lender comparison, what-if sliders, rule checks). `src/lib/useLoanChat.js` holds the conversation; `useVoice.js` handles speech
+and its browser fallback. `src/pages/Landing.jsx` is the overview page and jury brief.
+3D is in `src/three/` (React Three Fiber): `JourneyScene` (scroll story), `LoanShelf` (loan miniatures), `VerdictStage` (the coin
+that reacts to the verdict). The original no-build pages stay in `frontend/` as a fallback.
 
 ## 10. Tests — `tests/`, `eval/`
 `python tests/run_all.py` — 8 suites: 20,000-profile invariant fuzzer, edge values, 81 extraction messages, PII,

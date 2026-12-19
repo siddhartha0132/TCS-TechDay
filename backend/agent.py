@@ -2,7 +2,7 @@
 
 Two interchangeable brains behind one interface:
 
-* GenAIAgent      - Claude with tool use. The model understands free-form,
+* GenAIAgent      - The model understands free-form,
                     multilingual input and explains results; every verdict
                     still comes from the deterministic rules engine via tools.
 * DeterministicAgent - slot-filling state machine with regex extraction and
